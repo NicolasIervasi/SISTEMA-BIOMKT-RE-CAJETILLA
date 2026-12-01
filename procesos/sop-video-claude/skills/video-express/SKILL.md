@@ -13,7 +13,7 @@ Todo el motion graphics (animaciones, transiciones, textos animados) se hace con
 ## Pasos
 1. Si hay varias tomas, elegir la mejor por bloque del guion y unirlas con ffmpeg en `crudo/base.mp4`.
 2. `npx hyperframes init <cliente>-<fecha>-<slug> --video crudo/base.mp4 --resolution portrait --non-interactive --language es --model small`
-3. Si existe plantilla del cliente: copiarla y cargar textos en su archivo de variables. Si no: elegir bloques con `npx hyperframes catalog --tag social` / `--tag captions`, instalarlos con `add` y aplicar `marca.json`.
+3. Si existe plantilla del cliente: copiarla, cargar los textos del guion en `vars.json` y renderizar con `--variables-file vars.json`. Si no: elegir bloques con `npx hyperframes catalog --tag social` / `--tag captions`, instalarlos con `add` y aplicar `marca.json`.
 4. Con los timestamps de la transcripción:
    - cortar silencios > 0,4 s y muletillas ("eh", "este", "bueno");
    - ubicar cada texto del guion cuando se dice la palabra;
