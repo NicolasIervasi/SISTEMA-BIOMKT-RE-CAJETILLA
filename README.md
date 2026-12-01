@@ -16,6 +16,7 @@ Repositorio de guiones y material audiovisual.
 
 - [`procesos/procesos-eventos-audiovisual.html`](procesos/procesos-eventos-audiovisual.html) — eventos y contenido audiovisual en el formato del PDF de servicios (Garet / violeta #635BA7). Fuente del PDF `Procesos-Eventos-y-Contenido-Audiovisual.pdf`.
 - [`procesos/proceso-eventos.html`](procesos/proceso-eventos.html) — cómo se arma un evento, en ocho pasos: del cuestionario inicial al anuncio, con el lugar como paso bisagra.
+- [`procesos/sop-video-claude/`](procesos/sop-video-claude/SOP-edicion-video-claude.md) — SOP de edición de video con Claude: motion graphics sobre HyperFrames, flujo en 7 pasos, banco de prompts y 4 skills (`brief-a-guion-video`, `motion-graphics-hyperframes`, `subtitulos-dinamicos`, `qa-video-entrega`).
 
 ## Apps
 
