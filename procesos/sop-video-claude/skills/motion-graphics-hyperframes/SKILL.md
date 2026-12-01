@@ -23,6 +23,7 @@ description: Genera o edita la composición HyperFrames (HTML + GSAP) de un vide
 hook-kinetic · data-card · lower-third · icon-pop · progress-bar · cta-end · logo-draw.
 
 ## Reglas
+- Usar solo crudos/B-roll que existan en `02-crudo/`. Si falta una toma, avisar en vez de inventarla.
 - Un mensaje en pantalla a la vez.
 - Mínimo 1,5 s de lectura por bloque de texto.
 - Al editar: cambiar solo lo pedido y listar los cambios por escena.

@@ -18,7 +18,7 @@ cliente, objetivo (alcance / leads / venta), plataforma, duración, CTA, guion h
 | TC | Voz | Texto en pantalla (≤6 palabras) | Gráfico / animación | Transición | Audio/SFX |
 |---|---|---|---|---|---|
 
-Al final: 3 variantes alternativas de hook y la lista de assets necesarios (B-roll, iconos, fotos).
+Al final: 3 variantes alternativas de hook y la **lista de tomas a grabar** (los crudos y el B-roll los graba el equipo; Claude no los genera).
 
 ## Reglas
 - Nada de jerga de marketing en pantalla.

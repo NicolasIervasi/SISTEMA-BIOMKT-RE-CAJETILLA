@@ -7,7 +7,9 @@
 
 ## 1. Objetivo
 
-Estandarizar cómo el equipo usa Claude (Claude Code) para pasar de **material crudo + brief** a **video final con motion graphics**, usando **HyperFrames** como motor: las piezas se escriben como composiciones HTML/CSS/JS (animadas con GSAP) y se renderizan a MP4. Claude escribe y corrige el código; el editor dirige, revisa y aprueba.
+Estandarizar cómo el equipo usa Claude (Claude Code) para pasar de **material crudo (grabado por la agencia) + brief** a **video final con motion graphics**, usando **HyperFrames** como motor: las piezas se escriben como composiciones HTML/CSS/JS (animadas con GSAP) y se renderizan a MP4. Claude escribe y corrige el código; el editor dirige, revisa y aprueba.
+
+> 📌 **Los crudos los graba y aporta el equipo.** Claude no genera ni inventa material de cámara: trabaja siempre sobre los archivos que le damos (corta, ordena, anima encima y subtitula).
 
 **Por qué HyperFrames:** todo es texto (HTML), así que Claude lo edita directo, se versiona en git, se reutiliza como plantilla de marca y se renderiza igual siempre.
 
@@ -20,6 +22,7 @@ Estandarizar cómo el equipo usa Claude (Claude Code) para pasar de **material c
 | Rol | Responsabilidad |
 |---|---|
 | **Estratega / CM** | Brief, objetivo, CTA, aprobación de guion |
+| **Filmmaker / productor** | Graba los crudos y los sube a `02-crudo/` con nombres ordenados |
 | **Editor (operador de Claude)** | Corre las skills, dirige a Claude, corte de crudo, revisión visual |
 | **Diseñador** | Kit de marca (colores, tipografías, logos, lower thirds base) |
 | **Cliente** | Aprobación en 2 rondas máximo |
@@ -56,7 +59,7 @@ Estandarizar cómo el equipo usa Claude (Claude Code) para pasar de **material c
 proyectos/<cliente>/<AAAA-MM-DD>-<slug>/
 ├── 00-brief.md
 ├── 01-guion.md
-├── 02-crudo/          # material de cámara (no va a git si es pesado)
+├── 02-crudo/          # crudos que graba la agencia (no va a git si es pesado)
 ├── 03-transcripcion.json
 ├── 04-composicion/    # index.html + escenas HyperFrames
 ├── 05-render/         # MP4 de revisión y final
@@ -73,6 +76,7 @@ proyectos/<cliente>/<AAAA-MM-DD>-<slug>/
 - ✅ **Gate:** estratega aprueba el guion antes de tocar motion.
 
 ### Paso 2 — Ingesta y corte de crudo
+- El filmmaker deja los crudos en `02-crudo/` (nombre: `<beat>_<toma>.mp4`, ej. `hook_t2.mp4`). Claude no crea material: solo usa estos archivos.
 - Transcribir el crudo (Whisper local o la herramienta de la agencia) → `03-transcripcion.json` con timestamps por palabra.
 - Pedirle a Claude el corte:
   > *"Con la transcripción y el guion aprobado, armá la lista de cortes (EDL) quitando silencios >0,4 s, muletillas y tomas repetidas. Quedate con la mejor toma de cada beat. Devolvé los comandos ffmpeg para generar `base.mp4`."*
@@ -175,6 +179,7 @@ Las skills completas están en [`skills/`](skills/).
 
 | Problema | Solución |
 |---|---|
+| Claude propone B-roll o tomas que no existen | Indicarle que use solo lo que está en `02-crudo/` y que liste lo que falta para que el equipo lo grabe |
 | Claude inventa colores/tipos | Recordarle `brand/<cliente>.json`; está en `CLAUDE.md` |
 | Animaciones desfasadas del audio | Usar timestamps de la transcripción, no estimaciones |
 | Render lento | Bajar a preview 540p para revisión; render full solo al final |
