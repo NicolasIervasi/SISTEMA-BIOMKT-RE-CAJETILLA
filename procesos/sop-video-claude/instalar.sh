@@ -7,7 +7,5 @@ claude plugin marketplace add heygen-com/hyperframes || true
 claude plugin install hyperframes@hyperframes || true
 mkdir -p ~/.claude/skills
 cp -r procesos/sop-video-claude/skills/* ~/.claude/skills/
-mkdir -p ~/.claude/agents
-cp procesos/sop-video-claude/agentes/*.md ~/.claude/agents/
 npx -y hyperframes doctor || true
-echo "Listo. Abrí Claude Code y pedí: usá el agente director-video para <pedido>"
+echo "Listo. Abrí Claude Code y probá: /video-express"
