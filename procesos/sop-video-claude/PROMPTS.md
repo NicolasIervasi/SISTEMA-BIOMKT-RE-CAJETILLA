@@ -55,6 +55,13 @@ Reemplazar lo que está entre `<>`. Cerrar los pedidos de ajuste con **"Cambiá 
 - `/fotos-a-video` *fotos en fotos/, 20 s, música tranquila, CTA "<texto>".*
 - `/numeros-animados` *"+40 % ventas en 3 meses" y "1.250 clientes"; fuente: <reporte>.*
 
+## Reel animado desde una idea
+- `/reel-animado-desde-idea` *"<curso de pastelería: 3 errores al hacer masa>" para <cliente>, 20 s, CTA "<Inscribite>". Mostrame el guion antes de animar.*
+- *Guardalo como plantilla animada con variables.*
+
+## Publicación
+- *Hacé portada con el hook y descripción con CTA y 5 hashtags.*
+
 ## Referencias
 - `/idea-desde-referencia` *referencias/<video>.mp4 para <cliente>. Primero la ficha, después la reconstrucción.*
 - */style-sampling referencias/<video>.mp4 y aplicá ese estilo a la plantilla B.*

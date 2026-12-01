@@ -1,6 +1,6 @@
 # SOP: edición de video con Claude + HyperFrames
 
-**Agencia:** BIOMKT · **Versión:** 3.0 · **Fecha:** 01/12/2026
+**Agencia:** BIOMKT · **Versión:** 4.0 · **Fecha:** 01/12/2026
 **Para qué:** piezas **simples** y repetibles (reels, historias, ads cortos, ofertas, testimonios, clips). Velocidad antes que piezas de autor. Lo complejo se sigue editando a mano.
 
 > 📌 **Los crudos los graba el equipo.** Claude no genera material de cámara: corta, transcribe, anima encima, subtitula y exporta lo que está en `crudo/`.
@@ -18,8 +18,11 @@ Se revisó qué hay publicado al 01/12/2026:
 |---|---|---|
 | **HyperFrames** (HeyGen, Apache 2.0, gratis) + sus **skills oficiales** | Motion graphics, subtítulos con transcripción local, catálogo de ~450 bloques, chequeo de safe zones, plantillas con variables, render en lote | **Sí, es la base** |
 | **video-use** (Browser Use, MIT) | Armar un video desde muchas tomas crudas: corta muletillas y silencios, colorea, subtitula | Opcional, para crudos con muchas tomas. Necesita API key de ElevenLabs (pago) |
-| **Remotion skills** | Lo mismo que HyperFrames pero en React | **No**: la licencia es paga para empresas, chequear antes |
+| **Remotion** + skills | Lo mismo que HyperFrames pero en React | **Alternativa.** Gratis para personas y empresas de **hasta 3 personas** (cuenta toda la agencia). Desde 4: US$ 25/editor/mes (Creators) o US$ 0,01 por render con mínimo US$ 100/mes (Automators). Si se usa con clientes grandes, leer el [FAQ de licencia](https://www.remotion.dev/docs/license/faq) |
 | **vibe-editing** (MIT) | Método/scripts para aftermovies y lanzamientos con ElevenLabs | Solo como referencia |
+| Skills de creadores (ej. "comentá CÓDIGO") | Reel animado desde una idea + portada y descripción | Lo cubrimos con `/reel-animado-desde-idea` y `/qa-video-entrega`. Si llega una, revisarla antes de instalar |
+
+> **"0 créditos"** en esos posts significa que no usan generadores de video con IA (Sora, Veo). Claude **sí** gasta créditos al escribir cada reel: es barato, no gratis.
 
 **Lo que no existe armado** (y por eso lo hacemos nosotros, arriba de HyperFrames): video en lote desde una planilla con nuestras plantillas, clips de videos largos en español, variantes de hook para ads, multiformato con reacomodo, y el flujo de agencia (marca por cliente, calendario, QA). Nuestras skills solo **orquestan**: la parte técnica la hacen las oficiales, que ya están probadas por HeyGen y la comunidad. Lo que hay que probar nosotros es poco: el primer video de cada plantilla.
 
@@ -74,8 +77,9 @@ proyectos/<cliente>/<AAAA-MM-DD>-<slug>/
 | `/multiformato` | 9:16 → 1:1, 4:5, 16:9 | 10 min por formato |
 | `/fotos-a-video` | Sin crudo: fotos, carrusel o Figma → reel | 20–30 min |
 | `/numeros-animados` | Resultados, precios, casos de éxito | 15–20 min |
+| `/reel-animado-desde-idea` | Reel 100 % animado desde una frase, sin grabar | 20–40 min |
 | `/idea-desde-referencia` | "Quiero algo como este video" | 30–60 min |
-| `/qa-video-entrega` | Siempre, antes de mandar | 5–10 min |
+| `/qa-video-entrega` | Siempre: chequeos, render final, SRT, portada y descripción | 5–10 min |
 
 Los tiempos son estimados. Medir las primeras 10 piezas y corregir esta tabla.
 
@@ -106,6 +110,7 @@ Las skills son piezas chicas: se usan **solo las que pide cada pieza**, en la mi
 | Vivo o podcast | `/clips-de-video-largo` → `/qa-video-entrega` |
 | Campaña de ads | `/video-express` → `/variantes-hook-ads` → `/multiformato` → `/qa-video-entrega` |
 | Sin crudo | `/brief-a-guion-video` → `/fotos-a-video` o `/numeros-animados` → `/qa-video-entrega` |
+| Reel animado desde una idea | `/reel-animado-desde-idea` → `/qa-video-entrega` |
 | "Como este video" | `/idea-desde-referencia` → `/qa-video-entrega` |
 | Cliente nuevo | `/crear-plantilla-cliente` (una vez) |
 | Mes completo | `/calendario-a-produccion` → una receta por pieza |
@@ -126,7 +131,7 @@ Las skills son piezas chicas: se usan **solo las que pide cada pieza**, en la mi
 | **`/idea-desde-referencia` y `/reverse-any-video` con moderación** | Son lo más caro (analizan video); usarlos para crear plantillas, no para cada pieza |
 | **Sin agentes** | Cada agente relee todo desde cero |
 
-Costo relativo aproximado (estimado, sin medir): completar plantilla 🟢 · lote 🟢 · multiformato 🟢 · ajuste chico 🟢 · video-express sin plantilla 🟡 · clips de video largo 🟡 · crear plantilla 🔴 (una vez) · idea desde referencia 🔴.
+Costo relativo aproximado (estimado, sin medir): completar plantilla 🟢 · lote 🟢 · multiformato 🟢 · ajuste chico 🟢 · video-express sin plantilla 🟡 · clips de video largo 🟡 · crear plantilla 🔴 (una vez) · idea desde referencia 🔴 · reel animado sin plantilla 🟡 (con plantilla 🟢).
 
 ---
 
@@ -151,7 +156,7 @@ Planilla con una fila por video → `/video-en-lote` → prueba de la fila 1 →
 Pieza aprobada → `/variantes-hook-ads` → `/multiformato` (9:16 + 4:5 + 1:1).
 
 ### 4.6 Sin crudo
-`/fotos-a-video` o `/numeros-animados`.
+`/fotos-a-video`, `/numeros-animados` o `/reel-animado-desde-idea` (solo una idea escrita → reel animado con portada y descripción).
 
 ### 4.7 Idea de internet
 Bajar el video a `referencias/` → `/idea-desde-referencia`. Se copia la idea, el estilo y el ritmo; nunca imágenes, música, logos ni textos de otro.
@@ -216,4 +221,4 @@ Todos los prompts por situación: [`PROMPTS.md`](PROMPTS.md).
 - Medir tiempos de las primeras 10 piezas y ajustar §3.
 - Revisión mensual del SOP.
 
-**Fuentes:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · [doc CLI](https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx) · [HyperFrames x HeyGen](https://help.heygen.com/en/articles/15001510-hyperframes-x-heygen) · [browser-use/video-use](https://github.com/browser-use/video-use) · [vibe-editing](https://github.com/davidcervinka/vibe-editing)
+**Fuentes:** [Remotion – licencia y precios](https://remotion.dev/pricing) · [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · [doc CLI](https://github.com/heygen-com/hyperframes/blob/main/docs/packages/cli.mdx) · [HyperFrames x HeyGen](https://help.heygen.com/en/articles/15001510-hyperframes-x-heygen) · [browser-use/video-use](https://github.com/browser-use/video-use) · [vibe-editing](https://github.com/davidcervinka/vibe-editing)
