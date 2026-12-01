@@ -2,6 +2,13 @@
 
 Reemplazar lo que está entre `<>`. Cerrar los pedidos de ajuste con **"Cambiá solo esto y decime qué cambiaste."**
 
+## Con agentes
+- *Usá el agente director-video: <pedido>. Cliente <cliente>, material en <carpeta>.*
+- *Usá el agente director-video para producir todo el calendario de <mes> de <cliente>.*
+- *Usá el agente editor-motion para aplicar estos ajustes: <lista>.*
+- *Usá el agente productor-escala: lote con <planilla> usando la plantilla C de <cliente>.*
+- *Usá el agente control-calidad sobre <carpeta> y si pasa, render final con SRT.*
+
 ## Arranque de pieza
 - `/brief-a-guion-video` *cliente=<cliente>, objetivo=<reservas>, plantilla=A, CTA="<Reservá por WhatsApp>". Crudos en crudo/: hook_t1, hook_t2, desarrollo_t1, cierre_t1.*
 - `/video-express` *proyecto <carpeta>, plantilla A de <cliente>, guion en guion.md.*

@@ -5,7 +5,7 @@
 
 > 📌 **Los crudos los graba el equipo.** Claude no genera material de cámara: corta, transcribe, anima encima, subtitula y exporta lo que está en `crudo/`.
 
-**Índice:** 1. Qué ya existe · 2. Setup · 3. Mapa de skills · 4. Flujos · 5. Cómo pedir · 6. Calidad · 7. Errores · 8. Mejora continua
+**Índice:** 1. Qué ya existe · 2. Setup · 3. Mapa de skills · 3b. Agentes y recetas · 4. Flujos · 5. Cómo pedir · 6. Calidad · 7. Errores · 8. Mejora continua
 Banco completo de prompts: [`PROMPTS.md`](PROMPTS.md)
 
 ---
@@ -92,6 +92,51 @@ Los tiempos son estimados. Medir las primeras 10 piezas y corregir esta tabla.
 | `/slideshow`, `/figma` | Fotos/slides o diseños de Figma a video (se instalan aparte: `npx skills add heygen-com/hyperframes --skill <nombre>`) |
 
 Si algún nombre cambió, `/plugin` en Claude Code muestra las instaladas.
+
+---
+
+## 3b. Agentes y recetas
+
+Las skills son **piezas chicas que se combinan**. No hace falta usarlas todas: cada pedido arma su receta. Para no tener que acordarse cuál va, hay **5 agentes** (en [`agentes/`](agentes/)) que se reparten el trabajo:
+
+```
+                 director-video  (recibe el pedido, elige receta, delega)
+                /       |        \              \
+   guionista-video  editor-motion  productor-escala  control-calidad
+   brief-a-guion    video-express   video-en-lote     qa-video-entrega
+   calendario       clips           variantes-hook
+   idea (ficha)     fotos-a-video   multiformato
+                    numeros
+                    idea (reconstrucción)
+                    crear-plantilla
+                    + skills oficiales HyperFrames
+```
+
+| Agente | Hace | No hace |
+|---|---|---|
+| `director-video` | Entiende el pedido, elige receta, delega, frena en aprobaciones | No edita |
+| `guionista-video` | Guiones, hooks, plan de rodaje, ficha de referencias | No toca video |
+| `editor-motion` | Corta, anima, subtitula, plantillas | No multiplica ni entrega |
+| `productor-escala` | Lotes, variantes de ads, otros formatos | No cambia diseño |
+| `control-calidad` | Chequeos, render final, SRT | No corrige diseño, devuelve la lista |
+
+### Recetas (combinaciones de skills)
+
+| Pedido | Receta |
+|---|---|
+| Reel simple | `brief-a-guion-video` → `video-express` → `qa-video-entrega` |
+| Ofertas / productos en serie | `brief-a-guion-video` → `video-en-lote` → `qa-video-entrega` |
+| Vivo o podcast | `clips-de-video-largo` → `qa-video-entrega` |
+| Campaña de ads | `video-express` → `variantes-hook-ads` → `multiformato` → `qa-video-entrega` |
+| Sin crudo | `brief-a-guion-video` → `fotos-a-video` o `numeros-animados` → `qa-video-entrega` |
+| "Como este video" | `idea-desde-referencia` → `video-express` → `qa-video-entrega` |
+| Cliente nuevo | `crear-plantilla-cliente` (una vez) |
+| Mes completo | `calendario-a-produccion` → una receta por pieza |
+
+### Cómo se usa
+- **Con agentes (recomendado):** *"Usá el agente director-video: 3 reels de <cliente> con los crudos de proyectos/<cliente>/2026-12-05/crudo y una campaña de ads con el mejor."*
+- **Skill suelta (si ya sabés qué querés):** `/multiformato pasá este reel a 4:5`.
+- **Agente directo:** *"Usá el agente control-calidad sobre proyectos/<cliente>/<pieza>."*
 
 ---
 
