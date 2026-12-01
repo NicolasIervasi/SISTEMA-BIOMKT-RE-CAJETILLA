@@ -5,7 +5,7 @@ description: Arma un video simple de la agencia con HyperFrames a partir de los 
 
 # Video express
 
-Apoyarse en las skills oficiales `/hyperframes` y `/hyperframes-cli` para la sintaxis de composiciones y comandos.
+Todo el motion graphics (animaciones, transiciones, textos animados) se hace con las skills oficiales: `/hyperframes` para animar, `/hyperframes-registry` para bloques del catálogo, `/style-sampling` o `/reverse-any-video` si hay una referencia, `/media-use` para efectos de sonido y `/hyperframes-cli` para comandos. Esta skill solo define qué va y con qué reglas.
 
 ## Inputs
 `crudo/` (del equipo), `guion.md`, `plantillas/<cliente>/` (marca.json + plantilla si existe).

@@ -65,6 +65,32 @@ La primera pieza de cada tipo y cliente se hace completa con Claude (~2 h). Desd
 
 ---
 
+## 2b. Motion graphics: skills oficiales de HyperFrames
+
+No hacemos una skill propia de motion. Los gráficos animados los arman las **skills oficiales**, que vienen con el plugin del setup:
+
+| Skill oficial | Para qué la usamos |
+|---|---|
+| `/hyperframes` | Crear y editar la animación: textos que entran, zooms, transiciones, números que suben, CTA |
+| `/hyperframes-registry` | Buscar e instalar bloques listos del catálogo (subtítulos, lower thirds, overlays de redes, gráficos) |
+| `/style-sampling` | Copiar el estilo visual de una referencia (colores, tipografía, ritmo) para armar la plantilla del cliente |
+| `/reverse-any-video` | Pasarle un reel de referencia y que lo reconstruya como composición editable |
+| `/media-use` | Conseguir efectos de sonido (whoosh, pop) y otros recursos para la pieza |
+| `/hyperframes-cli` | Correr preview, chequeos y render |
+
+**Cómo se reparte el trabajo:**
+- Nuestras skills (`brief-a-guion-video`, `video-express`, `qa-video-entrega`) dicen **qué** va: guion, plantilla, marca, crudos, reglas de calidad.
+- Las oficiales resuelven **cómo** se anima.
+
+Ejemplos de pedidos:
+- *"/hyperframes en 0:03 hacé entrar '3 errores' palabra por palabra con rebote, color acento de `marca.json`."*
+- *"/hyperframes-registry buscame 5 lower thirds para reels y aplicá el que mejor vaya con la marca."*
+- *"/reverse-any-video `referencias/reel-que-gusto.mp4`: armalo como plantilla con nuestros colores y fuentes."*
+
+> Los nombres de las skills son los que figuran en el repo oficial al 01/12/2026. Si alguna cambia de nombre, `/plugin` en Claude Code muestra las instaladas.
+
+---
+
 ## 3. Flujo express (pieza con plantilla existente)
 
 | # | Paso | Quién | Tiempo |
@@ -111,7 +137,7 @@ Cortos, con tiempo y un solo cambio por línea:
 - *"El CTA que diga 'Reservá por WhatsApp' y dure 3 s."*
 - *"Cambiá solo esto. No toques nada más y decime qué cambiaste."*
 
-Para armar la plantilla la primera vez:
+Para armar la plantilla la primera vez (con las skills oficiales del §2b):
 - *"Mostrame del catálogo 5 bloques de captions y 5 de lower thirds que sirvan para reels. Elegí los que mejor vayan con `marca.json`."*
 - *"Pasá todos los textos, colores y tiempos a un archivo de variables así la próxima pieza solo cambio eso."*
 
