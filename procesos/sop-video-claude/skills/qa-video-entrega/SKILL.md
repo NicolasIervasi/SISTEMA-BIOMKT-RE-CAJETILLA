@@ -1,25 +1,31 @@
 ---
 name: qa-video-entrega
-description: Control de calidad final y exportes por plataforma de un video HyperFrames antes de entregarlo al cliente.
+description: Control de calidad final y entrega de un video simple hecho con HyperFrames: chequeos automáticos, revisión de textos, render final y SRT.
 ---
 
 # QA y entrega
 
-## Checklist (revisar y reportar ✅/❌ con timecode)
-- [ ] Hook claro en ≤ 2 s
-- [ ] Textos dentro de safe zones
-- [ ] Solo colores/fuentes del kit de marca
-- [ ] Ortografía de textos en pantalla y subtítulos
-- [ ] Sincronía texto–voz (±2 frames)
-- [ ] Ningún texto < 1,5 s en pantalla
-- [ ] Audio: voz −14 LUFS, sin clipping (`ffmpeg -af loudnorm=print_format=summary`)
-- [ ] CTA y logo final presentes
-- [ ] Todo el feedback de `06-feedback.md` aplicado
+## Automático
+```bash
+npx hyperframes lint
+npx hyperframes check --safe-zone reels
+```
 
-## Exportes
-Render por formato pedido (9:16, 1:1, 16:9) con `npx hyperframes render`, adaptando layout (no solo recortar).
-Nombre: `<cliente>_<slug>_<formato>_v<N>_FINAL.mp4` + `subtitulos.srt` + 3 frames de portada sugeridos.
+## Revisar y reportar ✅/❌ con tiempo
+- [ ] Mensaje claro en los primeros 2 s
+- [ ] Textos ≤ 6 palabras y ≥ 1,5 s
+- [ ] Nombres, precios y fechas bien escritos en subtítulos
+- [ ] Solo colores/fuentes de `marca.json`
+- [ ] CTA y logo al final
+- [ ] Voz pareja, sin saturar; música debajo
+- [ ] Todos los ajustes pedidos aplicados
+
+## Entrega
+```bash
+npx hyperframes render --quality high --output renders/<cliente>_<slug>_9x16_v<N>.mp4
+npx hyperframes transcribe crudo/base.mp4 --language es --to srt -o renders/<cliente>_<slug>.srt
+```
+Si se pide 1:1 o 16:9: duplicar la composición con otro tamaño y reacomodar (no recortar).
 
 ## Cierre
-- Guardar la composición como plantilla en `templates/` si es reutilizable.
-- Sumar prompts útiles al banco del SOP.
+Ofrecer guardar como plantilla y anotar el tiempo total de la pieza.

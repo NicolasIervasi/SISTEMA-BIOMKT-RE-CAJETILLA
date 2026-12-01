@@ -1,195 +1,159 @@
-# SOP — Edición de video con Claude (Motion Graphics + HyperFrames)
+# SOP: edición de video con Claude + HyperFrames (piezas simples)
 
-**Agencia:** BIOMKT · **Versión:** 1.0 · **Fecha:** 01/12/2026
-**Dueño del proceso:** Dirección audiovisual · **Aplica a:** reels, shorts, TikTok, ads, piezas de marca
+**Agencia:** BIOMKT · **Versión:** 2.0 · **Fecha:** 01/12/2026
+**Para qué:** reels, historias y ads cortos **simples** (persona a cámara + textos + subtítulos + CTA). Se busca velocidad, no piezas de autor. Las piezas complejas se siguen editando a mano.
 
----
-
-## 1. Objetivo
-
-Estandarizar cómo el equipo usa Claude (Claude Code) para pasar de **material crudo (grabado por la agencia) + brief** a **video final con motion graphics**, usando **HyperFrames** como motor: las piezas se escriben como composiciones HTML/CSS/JS (animadas con GSAP) y se renderizan a MP4. Claude escribe y corrige el código; el editor dirige, revisa y aprueba.
-
-> 📌 **Los crudos los graba y aporta el equipo.** Claude no genera ni inventa material de cámara: trabaja siempre sobre los archivos que le damos (corta, ordena, anima encima y subtitula).
-
-**Por qué HyperFrames:** todo es texto (HTML), así que Claude lo edita directo, se versiona en git, se reutiliza como plantilla de marca y se renderiza igual siempre.
-
-> ⚠️ Los comandos de HyperFrames de este SOP siguen la doc pública al momento de escribirlo. Antes del primer uso, correr `npx hyperframes --help` y ajustar si cambió algo.
+> 📌 **Los crudos los graba el equipo.** Claude no genera material de cámara. Trabaja sobre lo que está en `crudo/`: lo corta, lo transcribe, le pone gráficos encima y lo subtitula.
 
 ---
 
-## 2. Roles
+## 0. Por qué esto acorta tiempos
 
-| Rol | Responsabilidad |
+HyperFrames (open source, de HeyGen) arma el video como una página HTML y lo renderiza a MP4. Ya trae casi todo lo que antes hacíamos a mano:
+
+| Antes (a mano) | Con HyperFrames |
 |---|---|
-| **Estratega / CM** | Brief, objetivo, CTA, aprobación de guion |
-| **Filmmaker / productor** | Graba los crudos y los sube a `02-crudo/` con nombres ordenados |
-| **Editor (operador de Claude)** | Corre las skills, dirige a Claude, corte de crudo, revisión visual |
-| **Diseñador** | Kit de marca (colores, tipografías, logos, lower thirds base) |
-| **Cliente** | Aprobación en 2 rondas máximo |
+| Transcribir y pasar subtítulos | `init --video` transcribe con Whisper y **pone los subtítulos solo** |
+| Armar textos animados desde cero | Biblioteca de ~450 bloques listos (`catalog` / `add`) |
+| Revisar safe zones a ojo | `check --safe-zone reels` lo revisa automático |
+| Exportar SRT aparte | `transcribe --to srt` |
+| Rehacer la pieza para otro cliente | Plantilla + archivo de variables (`--variables-file`) |
+
+**La regla que más tiempo ahorra:** no hacer piezas nuevas. Hacer **3–4 plantillas por cliente** y que Claude solo cambie textos, crudo y colores.
 
 ---
 
-## 3. Stack y setup (una sola vez)
+## 1. Setup (una vez por compu, ~20 min)
 
-1. **Node 22+**, **FFmpeg** y **Claude Code** instalados.
-2. Crear proyecto base de la agencia:
-   ```bash
-   npx hyperframes init biomkt-video
-   cd biomkt-video
-   ```
-3. Copiar las skills de esta carpeta a `.claude/skills/` del proyecto:
-   ```bash
-   cp -r ../procesos/sop-video-claude/skills/* .claude/skills/
-   ```
-4. Crear `brand/` con un archivo por cliente: `brand/<cliente>.json` (colores, tipografías, logo, tono, safe zones). Ejemplo:
-   ```json
-   {
-     "cliente": "pau-nutri",
-     "colores": { "primario": "#635BA7", "acento": "#F2C14E", "fondo": "#0E0E12", "texto": "#FFFFFF" },
-     "tipografias": { "titulo": "Garet", "cuerpo": "Inter" },
-     "logo": "brand/assets/pau-logo.svg",
-     "tono": "cercano, sin jerga, con humor suave",
-     "formato_default": "1080x1920"
-   }
-   ```
-5. Agregar un `CLAUDE.md` en la raíz con: "Usar siempre `brand/<cliente>.json`. Nunca inventar colores ni tipografías. Respetar safe zones 9:16 (arriba 220px, abajo 380px)."
-
-### Estructura de carpetas por pieza
-```
-proyectos/<cliente>/<AAAA-MM-DD>-<slug>/
-├── 00-brief.md
-├── 01-guion.md
-├── 02-crudo/          # crudos que graba la agencia (no va a git si es pesado)
-├── 03-transcripcion.json
-├── 04-composicion/    # index.html + escenas HyperFrames
-├── 05-render/         # MP4 de revisión y final
-└── 06-feedback.md
-```
-
----
-
-## 4. Flujo paso a paso
-
-### Paso 1 — Brief → guion de edición  ·  skill `brief-a-guion-video`
-- Input: brief del cliente, guion (si ya existe en `guiones/`), duración y plataforma.
-- Output: `01-guion.md` con tabla de beats: timecode · texto hablado · texto en pantalla · gráfico · transición · música/SFX.
-- ✅ **Gate:** estratega aprueba el guion antes de tocar motion.
-
-### Paso 2 — Ingesta y corte de crudo
-- El filmmaker deja los crudos en `02-crudo/` (nombre: `<beat>_<toma>.mp4`, ej. `hook_t2.mp4`). Claude no crea material: solo usa estos archivos.
-- Transcribir el crudo (Whisper local o la herramienta de la agencia) → `03-transcripcion.json` con timestamps por palabra.
-- Pedirle a Claude el corte:
-  > *"Con la transcripción y el guion aprobado, armá la lista de cortes (EDL) quitando silencios >0,4 s, muletillas y tomas repetidas. Quedate con la mejor toma de cada beat. Devolvé los comandos ffmpeg para generar `base.mp4`."*
-- Editor revisa `base.mp4` (ritmo, que no se corten palabras).
-
-### Paso 3 — Motion graphics en HyperFrames  ·  skill `motion-graphics-hyperframes`
-- Claude genera `04-composicion/index.html` con el video base como capa y encima: hook animado, textos clave, lower thirds, iconos, B-roll, CTA y logo final.
-- Preview en vivo:
-  ```bash
-  npx hyperframes preview
-  ```
-- Iterar con prompts cortos y concretos (ver §6).
-
-### Paso 4 — Subtítulos dinámicos  ·  skill `subtitulos-dinamicos`
-- Desde `03-transcripcion.json`, Claude crea la capa de subtítulos palabra por palabra con resaltado de keywords en color acento.
-
-### Paso 5 — Render de revisión
 ```bash
-npx hyperframes render --output 05-render/v1-revision.mp4
+# Requisitos: Node 22.19+ y FFmpeg
+node -v && ffmpeg -version
+
+# Skills oficiales de HyperFrames dentro de Claude Code
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+
+# Motor de transcripción más rápido (opcional)
+npx hyperframes models install parakeet
+
+# Diagnóstico
+npx hyperframes doctor
 ```
-- Enviar al cliente (ronda 1). Anotar feedback en `06-feedback.md` con timecodes.
 
-### Paso 6 — Correcciones
-> *"Aplicá los cambios de `06-feedback.md` uno por uno. No toques nada que no esté listado. Al final listá qué cambiaste y en qué escena."*
+Después copiar nuestras skills a la carpeta de skills de Claude:
+```bash
+cp -r procesos/sop-video-claude/skills/* ~/.claude/skills/
+```
 
-### Paso 7 — QA y entrega  ·  skill `qa-video-entrega`
-- Checklist automático + revisión humana. Render final por plataforma (9:16, 1:1, 16:9 si aplica).
-- Nombrar: `<cliente>_<slug>_<formato>_v<N>_FINAL.mp4`.
-- Commit de la composición (no del MP4 pesado) para reutilizar como plantilla.
+> Fijar la versión cuando una plantilla quede aprobada (`npx hyperframes@X.Y.Z ...`): una versión nueva puede cambiar cómo se renderiza.
+
+### Kit de marca por cliente (una vez por cliente, ~30 min)
+`plantillas/<cliente>/marca.json` — ver ejemplo en [`plantillas/ejemplo-marca.json`](plantillas/ejemplo-marca.json). Fuentes en archivo local (`.woff2`), nunca de internet: el render no tiene que depender de la red.
 
 ---
 
-## 5. Biblioteca de skills
+## 2. Las 4 plantillas base (cubren ~80 % de lo simple)
 
-| Skill | Cuándo | Entrega |
+| Plantilla | Qué es | Duración |
 |---|---|---|
-| `brief-a-guion-video` | Inicio de pieza | Guion de edición por beats |
-| `motion-graphics-hyperframes` | Paso 3 | Composición HTML animada |
-| `subtitulos-dinamicos` | Paso 4 | Capa de subtítulos |
-| `qa-video-entrega` | Antes de enviar | Checklist + renders finales |
+| **A · Talking head** | Persona a cámara + subtítulos + 2–3 textos clave + CTA | 15–45 s |
+| **B · Tips / lista** | Talking head + numeración "1/3, 2/3, 3/3" en pantalla | 20–40 s |
+| **C · Promo / oferta** | B-roll del cliente + precio/oferta grande + CTA | 6–15 s |
+| **D · Testimonio** | Cliente hablando + nombre (lower third) + estrellas + logo | 15–30 s |
 
-Cómo invocar en Claude Code: `/motion-graphics-hyperframes cliente=pau-nutri pieza=2026-12-03-batido`.
-
-Las skills completas están en [`skills/`](skills/).
+La primera pieza de cada tipo y cliente se hace completa con Claude (~2 h). Desde ahí se guarda como plantilla y las siguientes salen en **30–45 min**.
 
 ---
 
-## 6. Banco de prompts
+## 3. Flujo express (pieza con plantilla existente)
 
-### Hooks (primeros 2 s)
-- *"Hacé que la primera frase entre palabra por palabra con scale 1.4→1 y un shake leve en la palabra clave. Fondo con zoom lento 1→1.08."*
-- *"Agregá un contador numérico que vaya de 0 a {N} en 0,8 s con el número en color acento."*
+| # | Paso | Quién | Tiempo |
+|---|---|---|---|
+| 1 | Grabar y subir crudos a `crudo/` (nombre `beat_toma`, ej. `hook_t2.mp4`) | Filmmaker | — |
+| 2 | Brief en 5 líneas → `/brief-a-guion-video` | CM | 5 min |
+| 3 | `/video-express` (corte + subtítulos + textos + CTA) | Editor | 10–15 min |
+| 4 | Revisión en el preview y 1–2 pedidos de ajuste | Editor | 10 min |
+| 5 | `/qa-video-entrega` (chequeos + render final + SRT) | Editor | 5–10 min |
+| | **Total** | | **≈ 30–45 min** |
 
-### Textos y lower thirds
-- *"Lower third con nombre y rol, entra desde la izquierda con máscara, dura 3 s, sale con fade. Usá el template de marca."*
-- *"Cada vez que diga un dato, mostralo en una tarjeta grande centrada arriba, con pop-in y sombra suave."*
+### Paso 3 en detalle (lo hace la skill, para entender qué pasa)
+```bash
+# Crea el proyecto, transcribe y pone los subtítulos
+npx hyperframes init <cliente>-<fecha>-<slug> --video crudo/base.mp4 --resolution portrait --non-interactive --language es --model small
+cd <cliente>-<fecha>-<slug>
+npx hyperframes preview
+```
+Claude aplica la plantilla del cliente, corta silencios y muletillas usando la transcripción, ubica los textos clave en los momentos exactos en que se dicen y agrega el CTA final.
 
-### Ritmo y transiciones
-- *"Sincronizá los cortes de B-roll con los beats de la música (BPM {X}). Transiciones tipo whip pan de 6 frames."*
-- *"Poné un punch-in de zoom 1.15 en cada énfasis marcado con ** en el guion."*
+> El idioma va siempre en `--language es` con un modelo multilenguaje (`small`, `medium`, `large-v3`). Los que terminan en `.en` son solo para inglés.
 
-### CTA y cierre
-- *"Últimos 2 s: CTA '{texto}' con flecha animada hacia abajo y logo que entra con draw-on."*
+### Revisión rápida (borrador)
+```bash
+npx hyperframes render --quality draft --output renders/revision.mp4
+```
 
-### Corrección
-- *"La escena 3 está muy cargada. Dejá un solo elemento en pantalla a la vez y alargá cada uno 10 frames."*
-- *"Verificá que ningún texto quede fuera de las safe zones 9:16. Listá los que lo violan y corregilos."*
-
-### Reutilización
-- *"Convertí esta composición en plantilla: extraé textos, colores y duraciones a variables en `template.json` para cambiar de cliente sin tocar el HTML."*
-
----
-
-## 7. Estándares de calidad
-
-- **Hook:** mensaje claro en ≤ 2 s, sin logo al inicio.
-- **Texto en pantalla:** máx. 6 palabras por bloque, legible 1,5 s mínimo.
-- **Safe zones 9:16:** nada importante en los 220 px superiores ni en los 380 px inferiores.
-- **Audio:** voz a −14 LUFS integrados, música −20 a −24 bajo voz.
-- **Marca:** solo colores/tipos del `brand/<cliente>.json`.
-- **Accesibilidad:** subtítulos siempre (80 % se ve sin sonido).
-- **Duración:** reels 15–45 s; ads 6/15/30 s.
+### Render final
+```bash
+npx hyperframes lint && npx hyperframes check --safe-zone reels
+npx hyperframes render --quality high --output renders/<cliente>_<slug>_9x16_v1.mp4
+npx hyperframes transcribe crudo/base.mp4 --language es --to srt -o renders/<cliente>_<slug>.srt
+```
 
 ---
 
-## 8. Tiempos objetivo (SLA interno)
+## 4. Cómo pedirle cambios a Claude (prompts que funcionan)
 
-| Etapa | Tiempo |
-|---|---|
-| Guion de edición | 30 min |
-| Corte de crudo | 30–45 min |
-| Motion + subtítulos | 1–2 h |
-| Ronda de correcciones | 30 min |
-| QA + exportes | 20 min |
-| **Total por reel** | **≈ 3–4 h** |
+Cortos, con tiempo y un solo cambio por línea:
+
+- *"En 0:04 el texto '3 errores' que entre más grande y con rebote."*
+- *"Subí los subtítulos 100 px, tapan el logo de la remera."*
+- *"Sacá el segundo 0:12 a 0:15, se repite la idea."*
+- *"El CTA que diga 'Reservá por WhatsApp' y dure 3 s."*
+- *"Cambiá solo esto. No toques nada más y decime qué cambiaste."*
+
+Para armar la plantilla la primera vez:
+- *"Mostrame del catálogo 5 bloques de captions y 5 de lower thirds que sirvan para reels. Elegí los que mejor vayan con `marca.json`."*
+- *"Pasá todos los textos, colores y tiempos a un archivo de variables así la próxima pieza solo cambio eso."*
 
 ---
 
-## 9. Errores comunes
+## 5. Reglas de calidad (las chequea `/qa-video-entrega`)
+
+- Mensaje claro en los primeros **2 s**. Sin logo al inicio.
+- Máx. **6 palabras** por texto, mínimo **1,5 s** en pantalla.
+- Nada importante fuera de la safe zone (`check --safe-zone reels`).
+- Solo colores y fuentes de `marca.json`.
+- Subtítulos siempre (la mayoría mira sin sonido) + SRT para subir nativo.
+- Volumen de voz parejo y sin saturar. Música bien debajo de la voz.
+- Revisar a mano: **nombres propios, precios y fechas** en subtítulos. Whisper se equivoca justo ahí.
+
+---
+
+## 6. Cuándo NO usar este flujo
+
+- Piezas con mucho montaje creativo, colorimetría o sincronía musical fina.
+- Material en HEVC/ProRes muy pesado sin tiempo para el proxy.
+- Cuando el cliente pide algo que no entra en ninguna de las 4 plantillas: se hace a mano o se crea una plantilla nueva si se va a repetir.
+
+---
+
+## 7. Errores comunes
 
 | Problema | Solución |
 |---|---|
-| Claude propone B-roll o tomas que no existen | Indicarle que use solo lo que está en `02-crudo/` y que liste lo que falta para que el equipo lo grabe |
-| Claude inventa colores/tipos | Recordarle `brand/<cliente>.json`; está en `CLAUDE.md` |
-| Animaciones desfasadas del audio | Usar timestamps de la transcripción, no estimaciones |
-| Render lento | Bajar a preview 540p para revisión; render full solo al final |
-| Cambios "de más" en correcciones | Pedir siempre "no toques nada que no esté listado" |
-| Fuentes no cargan en render | Fuentes locales en `brand/fonts/` con `@font-face` |
+| Subtítulos con palabras en inglés o raras | Faltó `--language es` o se usó modelo `.en` |
+| Claude inventa tomas o B-roll | Recordar: solo lo que está en `crudo/`; que liste lo que falta |
+| Colores o fuentes distintos a la marca | Pedir que use `marca.json`; fuentes locales |
+| Cambios de más en correcciones | Siempre "cambiá solo esto y decime qué cambiaste" |
+| El render tarda mucho | Revisar con `--quality draft`; final solo una vez |
+| Otro render sale distinto | Fijar versión de HyperFrames en la plantilla |
 
 ---
 
-## 10. Mejora continua
+## 8. Mejora continua
 
-- Cada pieza aprobada se guarda como plantilla en `templates/<tipo>/`.
-- Los prompts que funcionaron bien se suman a §6.
-- Revisión mensual del SOP con el equipo.
+- Cada pieza aprobada que sirva → se guarda en `plantillas/<cliente>/`.
+- Prompts que funcionaron → se suman a §4.
+- Medir el tiempo real de las primeras 10 piezas y ajustar la tabla del §3.
+
+**Fuentes:** [repo oficial heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · [HyperFrames x HeyGen](https://help.heygen.com/en/articles/15001510-hyperframes-x-heygen)

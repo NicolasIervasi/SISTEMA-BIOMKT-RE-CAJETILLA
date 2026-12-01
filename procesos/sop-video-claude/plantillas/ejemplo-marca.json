@@ -1,0 +1,10 @@
+{
+  "cliente": "ejemplo",
+  "colores": { "primario": "#635BA7", "acento": "#F2C14E", "fondo": "#0E0E12", "texto": "#FFFFFF" },
+  "fuentes": { "titulo": "fonts/Garet-Heavy.woff2", "cuerpo": "fonts/Inter-Bold.woff2" },
+  "logo": "assets/logo.svg",
+  "tono": "cercano, sin jerga",
+  "cta_default": "Escribinos por WhatsApp",
+  "formato": "portrait",
+  "subtitulos": { "tamano_px": 72, "palabras_por_bloque": 3, "color_resaltado": "acento" }
+}

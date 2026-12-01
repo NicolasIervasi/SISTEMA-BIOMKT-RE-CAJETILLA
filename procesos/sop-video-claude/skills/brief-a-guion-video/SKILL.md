@@ -1,25 +1,23 @@
 ---
 name: brief-a-guion-video
-description: Convierte un brief de cliente (y guion hablado si existe) en un guion de edición por beats listo para motion graphics en HyperFrames. Usar al iniciar cualquier pieza de video de la agencia.
+description: Convierte un brief corto (5 líneas) en un guion de edición simple por bloques para un video de la agencia, eligiendo una de las 4 plantillas (talking head, tips, promo, testimonio). Usar al iniciar una pieza simple.
 ---
 
-# Brief → Guion de edición
+# Brief → guion de edición
 
-## Inputs que pedir si faltan
-cliente, objetivo (alcance / leads / venta), plataforma, duración, CTA, guion hablado o crudo.
+## Pedir si falta (nada más)
+cliente · objetivo · plantilla (A talking head / B tips / C promo / D testimonio) · CTA · qué crudos hay en `crudo/`.
 
-## Proceso
-1. Leer `brand/<cliente>.json` (tono, colores).
-2. Definir el **hook** (≤ 2 s): pregunta, dato o contradicción.
-3. Dividir en beats de 2–5 s. Estructura: Hook → Problema → Valor (2–3 puntos) → Prueba → CTA.
-4. Para cada beat completar la tabla.
+## Output: `guion.md`
+1. Plantilla elegida y duración.
+2. Tabla:
 
-## Output: `01-guion.md`
-| TC | Voz | Texto en pantalla (≤6 palabras) | Gráfico / animación | Transición | Audio/SFX |
-|---|---|---|---|---|---|
+| Tiempo aprox. | Qué se dice | Texto en pantalla (≤6 palabras) | Elemento (de la plantilla) |
+|---|---|---|---|
 
-Al final: 3 variantes alternativas de hook y la **lista de tomas a grabar** (los crudos y el B-roll los graba el equipo; Claude no los genera).
+3. 2 hooks alternativos.
+4. **Tomas que faltan grabar** (si las hay). Los crudos los graba el equipo; nunca inventarlos.
 
 ## Reglas
-- Nada de jerga de marketing en pantalla.
-- Marcar énfasis con `**palabra**` (la skill de motion los usa para punch-ins).
+- Máximo 6 bloques. Es una pieza simple.
+- Marcar con `**palabra**` lo que va resaltado en pantalla.
