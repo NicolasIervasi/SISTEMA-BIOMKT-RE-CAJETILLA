@@ -1,63 +1,46 @@
-# Kit de video BIOMKT — Instalación
+# Kit de video BIOMKT — Instalación (la hace Claude)
 
-Qué hay en este zip:
+Vos solo instalás Claude. Todo lo demás (Node, FFmpeg, HyperFrames, skills y una prueba) lo instala Claude solo.
+
+## Paso 1 — Instalar Claude Code (lo único manual)
+
+**Opción fácil (Windows y Mac):** instalar la app de escritorio de Claude desde https://claude.ai/download, iniciar sesión (plan Pro o Max) y usar la pestaña **Code**.
+
+**Opción terminal:**
+- **Mac:** abrir Terminal y pegar `curl -fsSL https://claude.ai/install.sh | bash`
+- **Windows:** abrir PowerShell y pegar `irm https://claude.ai/install.ps1 | iex`
+
+Después escribir `claude` e iniciar sesión.
+
+## Paso 2 — Que Claude instale todo
+
+1. Descomprimir este zip (ej. en `Documentos/kit-video-biomkt`).
+2. Abrir Claude Code **en esa carpeta**:
+   - App de escritorio: pestaña Code → elegir la carpeta.
+   - Terminal: entrar a la carpeta y escribir `claude`.
+3. Escribir:
+
+> **Instalá el kit**
+
+Claude lee `CLAUDE.md` (las instrucciones de instalación), detecta si es Windows o Mac, instala lo que falta, el plugin de HyperFrames, las 13 skills, y hace un video de prueba. Te va a pedir permiso antes de cada instalación: aceptá.
+
+> En Mac puede pedir la contraseña de la compu (para Homebrew): se escribe en la terminal y no se ve mientras tipeás, es normal.
+
+4. Cuando termine, cerrar y abrir Claude. Escribir `/` y deberían aparecer `video-express`, `hyperframes`, etc.
+
+## Paso 3 — Primer cliente
+`/crear-plantilla-cliente` y después leer el SOP (`SOP-edicion-video-claude.pdf`).
+
+## Qué hay en el zip
 
 | Archivo | Para qué |
 |---|---|
-| `SOP-edicion-video-claude.pdf` | El SOP completo para leer (incluye prompts y lista de skills) |
-| `SOP-edicion-video-claude.md` / `PROMPTS.md` | Lo mismo en texto, para editar |
-| `skills/` | Las 13 skills de la agencia (las usa Claude) |
-| `plantillas/ejemplo-marca.json` | Modelo del kit de marca por cliente |
-| `instalar.sh` | Instalador Mac / Linux |
-| `instalar-windows.ps1` | Instalador Windows |
-
----
-
-## Paso 1 — Programas (una vez por compu)
-
-| Programa | Mac | Windows |
-|---|---|---|
-| **Node.js 22.19+** | Bajar LTS de https://nodejs.org | Igual |
-| **FFmpeg** | Instalar Homebrew (https://brew.sh) y `brew install ffmpeg` | `winget install ffmpeg` |
-| **Claude Code** | `npm install -g @anthropic-ai/claude-code` | Igual |
-| Cuenta de Claude con plan Pro/Max o API | Al abrir `claude` la primera vez pide iniciar sesión | Igual |
-
-Comprobar: `node -v` (22.19 o más), `ffmpeg -version`, `claude --version`.
-
-## Paso 2 — Instalar el kit
-
-1. Descomprimir el zip en una carpeta (ej. `Documentos/kit-video-biomkt`).
-2. Abrir la terminal en esa carpeta.
-3. Correr:
-   - **Mac:** `bash instalar.sh`
-   - **Windows:** `powershell -ExecutionPolicy Bypass -File instalar-windows.ps1`
-
-Instala el plugin oficial de HyperFrames (motion graphics, subtítulos, render) y copia las 13 skills a `~/.claude/skills/`.
-
-## Paso 3 — Probar
-
-1. Crear una carpeta de prueba con un video corto grabado en `crudo/base.mp4`.
-2. Abrir la terminal ahí y escribir `claude`.
-3. Escribir `/video-express` y seguir las preguntas.
-4. Si en Claude Code escribís `/` y aparecen `video-express`, `hyperframes`, etc., quedó todo instalado.
-
-## Paso 4 — Primer cliente
-
-`/crear-plantilla-cliente` con logo, colores, fuentes y 1–3 reels de referencia. Desde ahí, cada pieza sale de la plantilla (más rápido y gasta menos créditos).
-
----
+| `CLAUDE.md` | Instrucciones que Claude sigue para instalar |
+| `SOP-edicion-video-claude.pdf` | El SOP para leer |
+| `SOP-edicion-video-claude.md`, `PROMPTS.md` | Lo mismo en texto |
+| `skills/` | Las 13 skills |
+| `plantillas/ejemplo-marca.json` | Modelo de kit de marca |
+| `instalar.sh`, `instalar-windows.ps1` | Instalación manual, por si Claude no puede |
 
 ## Costos
-- HyperFrames: gratis (open source).
-- Transcripción y render: en la compu, gratis.
-- Claude: lo que consuma de tu plan. Ver sección "Cómo gastar pocos créditos" del SOP.
-
-## Problemas comunes
-| Problema | Solución |
-|---|---|
-| `claude: command not found` | Cerrar y abrir la terminal después de instalar; revisar Node |
-| No aparecen las skills | Volver a correr el instalador y reiniciar Claude Code |
-| Subtítulos en inglés o raros | Siempre `--language es` (lo hacen las skills) |
-| Windows bloquea el script | Usar el comando con `-ExecutionPolicy Bypass` |
-
-> Los comandos de HyperFrames siguen su documentación al 01/12/2026. Si algo cambió: `npx hyperframes --help`.
+HyperFrames, transcripción y render: gratis y locales. Claude: lo que consuma de tu plan (la instalación gasta poco).
