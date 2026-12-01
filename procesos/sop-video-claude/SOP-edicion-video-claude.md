@@ -91,6 +91,22 @@ Ejemplos de pedidos:
 
 ---
 
+## 2c. "Quiero algo como este video" (referencias de internet)
+
+Sí: cualquier video de internet que les guste (animado o una idea de edición) se puede usar como punto de partida, con la skill `idea-desde-referencia`, que usa `/reverse-any-video` por dentro.
+
+**Cómo:**
+1. Descargar el video y guardarlo en `referencias/`. Si la red no deja descargar, grabar la pantalla. Claude no baja videos de Instagram o TikTok.
+2. Correr `/idea-desde-referencia referencias/<video>.mp4 cliente=<cliente>`.
+3. Claude devuelve una ficha (por qué funciona, estructura, qué se puede y qué no), la reconstruye editable y la adapta con nuestros crudos, marca, textos y música.
+
+**Qué sale bien:** textos animados, ritmo de cortes, zooms, transiciones, subtítulos estilo trend, overlays, gráficos, animación 2D tipo motion.
+**Qué no o a medias:** 3D complejo, efectos visuales pesados, recortes de personas cuadro a cuadro, y obviamente el material grabado del otro (eso lo reemplazan nuestros crudos).
+
+**Límite legal y de marca:** se toma la idea, el estilo y el ritmo. No se usan imágenes, música, logos, personajes ni textos de la referencia, y el resultado no tiene que parecer la pieza de otra marca.
+
+---
+
 ## 3. Flujo express (pieza con plantilla existente)
 
 | # | Paso | Quién | Tiempo |
