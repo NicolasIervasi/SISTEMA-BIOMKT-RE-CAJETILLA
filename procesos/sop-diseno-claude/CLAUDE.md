@@ -37,6 +37,8 @@ Esta carpeta es el kit de diseño de la agencia. Si el usuario pide **"instalá 
 
 8. **Cierre:** tabla ✅/❌ de cada paso. Decirle que reinicie Claude para que aparezcan las skills y que pruebe `/carrusel-desde-imagenes`. Si algo falló, explicar qué hacer en palabras simples.
 
+- **Base de ideas:** copiar `base-ideas/` a la carpeta de trabajo del equipo (ej. `Documentos/biomkt/base-ideas/`) y avisar dónde quedó; ahí se va a ir llenando.
+
 ## Reglas
 - No usar `sudo` salvo lo que pida Homebrew; nunca borrar nada fuera de la carpeta de prueba.
 - Si un paso falla, intentar una vez otra forma (ej. instalador .msi/.pkg de nodejs.org) y si no, explicarlo.
