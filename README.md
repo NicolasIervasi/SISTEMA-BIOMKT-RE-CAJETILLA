@@ -17,6 +17,7 @@ Repositorio de guiones y material audiovisual.
 - [`procesos/procesos-eventos-audiovisual.html`](procesos/procesos-eventos-audiovisual.html) — eventos y contenido audiovisual en el formato del PDF de servicios (Garet / violeta #635BA7). Fuente del PDF `Procesos-Eventos-y-Contenido-Audiovisual.pdf`.
 - [`procesos/proceso-eventos.html`](procesos/proceso-eventos.html) — cómo se arma un evento, en ocho pasos: del cuestionario inicial al anuncio, con el lugar como paso bisagra.
 - [`procesos/sop-video-claude/`](procesos/sop-video-claude/SOP-edicion-video-claude.md) — SOP de video con Claude + HyperFrames para piezas simples: 4 plantillas por cliente, flujos (pieza simple, lote desde planilla, clips de video largo, ads, multiformato, sin crudo, ideas de referencia), 13 skills que se combinan en recetas, guía para gastar pocos créditos, [banco de prompts](procesos/sop-video-claude/PROMPTS.md) e instalador. Kit para instalar: [zip](procesos/sop-video-claude/kit-video-biomkt.zip) · versión [PDF](procesos/sop-video-claude/SOP-edicion-video-claude.pdf).
+- [`procesos/sop-diseno-claude/`](procesos/sop-diseno-claude/SOP-diseno-claude.md) — kit aparte para carruseles e historias con Claude + HyperFrames: plantillas por cliente, 4 skills (`crear-plantilla-diseno`, `carrusel-desde-imagenes`, `historias-desde-imagenes`, `produccion-completa`), instalación hecha por Claude. [zip](procesos/sop-diseno-claude/kit-diseno-biomkt.zip) · [PDF](procesos/sop-diseno-claude/SOP-diseno-claude.pdf).
 
 ## Apps
 
