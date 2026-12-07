@@ -22,7 +22,7 @@ Después escribir `claude` e iniciar sesión.
 
 > **Instalá el kit**
 
-Claude lee `CLAUDE.md` (las instrucciones de instalación), detecta si es Windows o Mac, instala lo que falta, el plugin de HyperFrames, las 4 skills, y hace un diseño de prueba. Te va a pedir permiso antes de cada instalación: aceptá.
+Claude lee `CLAUDE.md` (las instrucciones de instalación), detecta si es Windows o Mac, instala lo que falta, el plugin de HyperFrames, las 5 skills, y hace un diseño de prueba. Te va a pedir permiso antes de cada instalación: aceptá.
 
 > En Mac puede pedir la contraseña de la compu (para Homebrew): se escribe en la terminal y no se ve mientras tipeás, es normal.
 
@@ -38,7 +38,8 @@ Claude lee `CLAUDE.md` (las instrucciones de instalación), detecta si es Window
 | `CLAUDE.md` | Instrucciones que Claude sigue para instalar |
 | `SOP-diseno-claude.pdf` | El SOP para leer |
 | `SOP-diseno-claude.md`, `PROMPTS.md` | Lo mismo en texto |
-| `skills/` | Las 4 skills |
+| `skills/` | Las 5 skills |
+| `base-ideas/` | Base de ideas virales por rubro (crece con el uso) |
 | `plantillas/ejemplo-marca.json` | Modelo de kit de marca |
 
 ## Costos

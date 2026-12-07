@@ -15,6 +15,7 @@ produccion/<cliente>/<AAAA-MM>/
 ```
 
 ## Pasos
+0. **Ideas (opcional, recomendado):** si la estrategia no trae ideas concretas para cada pieza o se pide, correr `ideas-virales` para el rubro del cliente y usar las mejores para completar el plan.
 1. **Leer la estrategia** y armar `plan.md`: tabla pieza · fecha · formato (reel / carrusel / historias / ad) · tema · material asignado · skill · estado. Asignar crudos y fotos a cada pieza por nombre y, si hace falta, por miniaturas (sin analizar video completo).
 2. **Faltantes:** listar piezas sin material suficiente (tomas o fotos que faltan) y seguir con el resto.
 3. **Aprobación única:** mostrar `plan.md` con los guiones/textos de todas las piezas en un solo mensaje. El equipo corrige en bloque. (Una sola ronda = menos créditos.)

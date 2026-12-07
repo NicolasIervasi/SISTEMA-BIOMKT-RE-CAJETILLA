@@ -35,6 +35,7 @@ Detalle en `LEEME-INSTALACION.md`.
 | `/crear-plantilla-diseno` | Kit de marca + 6 plantillas (3 de carrusel, 3 de historias) | Una vez por cliente |
 | `/carrusel-desde-imagenes` | Imágenes + tema → carrusel en PNG + descripción | Cada carrusel |
 | `/historias-desde-imagenes` | Imágenes/videos + tema → secuencia de historias PNG o MP4 + notas de stickers | Cada secuencia |
+| `/ideas-virales` | Investiga el rubro (base propia + web + referencias del equipo) y propone 10 ideas con hook y formato | Al planificar el mes |
 | `/produccion-completa` | Estrategia + carpetas de material → todas las piezas del período | Una vez por semana o mes |
 
 ### Plantillas por cliente
@@ -56,7 +57,17 @@ Fotos en `fotos/` → `/carrusel-desde-imagenes` → Claude muestra la tabla sli
 ### 4.3 Historias
 Fotos/videos → `/historias-desde-imagenes` → secuencia → OK → PNG/MP4 + `notas.txt` con qué sticker nativo poner en cada una (encuesta, link, pregunta se agregan a mano en Instagram).
 
-### 4.4 Todo el mes (la automatización completa)
+### 4.4 Ideas virales por rubro
+`/ideas-virales <rubro> para <cliente>` → 10 ideas (formato, hook, por qué funciona, patrón, material, esfuerzo) con las 3 mejores marcadas.
+
+**De dónde salen:**
+1. **Base de la agencia** (`base-ideas/<rubro>.md`): formatos, hooks y tendencias guardadas con fecha y fuente. Se usa primero porque es gratis.
+2. **Referencias del equipo** (`referencias/`): capturas o videos de posteos virales que vean. Instagram no deja que Claude lo recorra solo, así que esto es clave: **guardar 3–5 referencias por semana por rubro**.
+3. **Búsqueda web** de tendencias actuales (máx. ~5 búsquedas), solo si la base tiene más de 30 días o se pide.
+
+Cada búsqueda actualiza la base, así que con el tiempo busca menos y gasta menos. Cuando un posteo propio funciona, anotarlo en la base con el resultado real: es lo que más la mejora.
+
+### 4.5 Todo el mes (la automatización completa)
 1. El equipo arma la carpeta:
    ```
    produccion/<cliente>/<AAAA-MM>/
@@ -65,7 +76,7 @@ Fotos/videos → `/historias-desde-imagenes` → secuencia → OK → PNG/MP4 + 
    ├── fotos/
    └── referencias/     # opcional
    ```
-2. En Claude: **"/produccion-completa produccion/<cliente>/<AAAA-MM>"**.
+2. En Claude: **"/produccion-completa produccion/<cliente>/<AAAA-MM>"** (si la estrategia no trae ideas concretas, primero corre `/ideas-virales`).
 3. Claude arma `plan.md` con todas las piezas, textos y material asignado, y lista lo que falta.
 4. **Una sola ronda de aprobación:** corregís todo junto en un mensaje.
 5. Claude produce todo agrupado por formato y entrega en `entregas/` + `resumen.md` (✅ listo · ⚠️ revisar · ❌ falta material).
@@ -92,7 +103,8 @@ Fotos/videos → `/historias-desde-imagenes` → secuencia → OK → PNG/MP4 + 
 | Claude elige fotos por miniatura | Analizar imágenes grandes gasta más |
 | Revisás vos los PNG | No pedir capturas de control a Claude |
 | Por semana + `/clear` si son muchas piezas | No arrastrar conversación larga |
-| Sonnet/Haiku para completar plantillas; Opus para crear plantillas | `/model` |
+| Sonnet/Haiku para completar plantillas; Opus para crear plantillas e ideas | `/model` |
+| Base de ideas al día | Si tiene menos de 30 días, no busca en internet |
 
 ---
 

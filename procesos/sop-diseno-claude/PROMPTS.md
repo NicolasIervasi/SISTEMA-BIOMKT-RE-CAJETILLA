@@ -15,6 +15,13 @@
 - *Historia 2 animada en MP4, el resto en PNG.*
 - *Secuencia de detrás de escena con estos videos: crudos/<archivos>.*
 
+## Ideas virales
+- `/ideas-virales` *gastronomía para <cliente>, objetivo: reservas de fin de semana.*
+- *Buscá tendencias nuevas aunque la base esté al día.*
+- *Analizá las referencias nuevas de referencias/ y sumalas a la base de <rubro>.*
+- *Desarrollá la idea 3 como carrusel y la 7 como reel.*
+- *Anotá en la base de <rubro> que el reel "<hook>" de <cliente> tuvo <resultado>.*
+
 ## Producción completa
 - `/produccion-completa produccion/<cliente>/<AAAA-MM>`
 - *Hacé solo la semana 1 del plan.*
